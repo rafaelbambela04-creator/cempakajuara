@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login UMKM Desa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Login UMKM Desa</h2>
+<div class="box">
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+
+<script>
+if(!localStorage.getItem("akun")){
+ localStorage.setItem("akun", JSON.stringify({user:"admin", pass:"12345"}));
+}
+function login(){
+ let akun=JSON.parse(localStorage.getItem("akun"));
+ if(user.value==akun.user && pass.value==akun.pass){
+   location.href="dashboard.html";
+ }else{
+   msg.innerText="Username atau Password salah!";
+ }
+}
+</script>
+
+</body>
+</html>

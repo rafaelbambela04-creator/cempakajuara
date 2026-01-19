@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard UMKM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Dashboard UMKM</h2>
+<button onclick="logout()">Logout</button>
+
+<h3>Input Produk</h3>
+<input id="nama" placeholder="Nama Produk">
+<input id="harga" type="number" placeholder="Harga">
+<button onclick="tambah()">Tambah</button>
+
+<table>
+<tr><th>Produk</th><th>Harga</th></tr>
+<tbody id="list"></tbody>
+</table>
+
+<script>
+let data=JSON.parse(localStorage.getItem("produk"))||[];
+
+function render(){
+ list.innerHTML="";
+ data.forEach(p=>{
+   list.innerHTML+=`<tr><td>${p.nama}</td><td>${p.harga}</td></tr>`;
+ });
+}
+function tambah(){
+ data.push({nama:nama.value,harga:harga.value});
+ localStorage.setItem("produk",JSON.stringify(data));
+ nama.value="";harga.value="";
+ render();
+}
+function logout(){
+ location.href="index.html";
+}
+render();
+</script>
+
+</body>
+</html>
